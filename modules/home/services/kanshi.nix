@@ -76,14 +76,10 @@
             ];
             profile.outputs = [
               {
-                criteria = "DVI-D-1";
-                mode = "1920x1080@60Hz";
+                criteria = "HDMI-A-2";
+                mode = "3840x2160@30Hz";
                 position = "0,0";
-              }
-              {
-                criteria = "DP-2";
-                mode = "1920x1080@60Hz";
-                position = "1920,0";
+                scale = 1.2;
               }
             ];
           }
