@@ -7,6 +7,7 @@
     modules = with self.modules.nixos; [
       home-manager-desktop
       disko-desktop
+      font-desktop
       setup-desktop
       system
     ];

@@ -7,6 +7,7 @@
     modules = with self.modules.nixos; [
       home-manager-laptop
       disko-laptop
+      font-laptop
       setup-laptop
       system
     ];

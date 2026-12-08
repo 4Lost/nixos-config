@@ -9,6 +9,7 @@
         audio
         boot
         configuration
+        font
         home-manager
         impermanence
         mounts

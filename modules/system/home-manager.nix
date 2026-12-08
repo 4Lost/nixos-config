@@ -2,22 +2,25 @@
 
 {
   flake.modules.nixos.home-manager =
-    { ... }:
+    { config, ... }:
 
     {
       imports = [
         inputs.home-manager.nixosModules.home-manager
       ];
 
-      home-manager.users.elias = {
-        imports = [
-          self.modules.homeManager.elias
-        ];
+      home-manager = {
+        extraSpecialArgs.font = config.font;
+        users.elias = {
+          imports = [
+            self.modules.homeManager.elias
+          ];
 
-        home = {
-          username = "elias";
-          homeDirectory = "/home/elias";
-          sessionVariables.EDITOR = "nvim";
+          home = {
+            username = "elias";
+            homeDirectory = "/home/elias";
+            sessionVariables.EDITOR = "nvim";
+          };
         };
       };
     };

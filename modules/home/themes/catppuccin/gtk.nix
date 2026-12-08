@@ -2,7 +2,7 @@
 
 {
   flake.modules.homeManager.catppuccin-gtk =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
 
     {
       home.packages = with pkgs; [ dconf ];
@@ -22,13 +22,13 @@
         };
 
         font = {
-          package = pkgs.fira-code;
-          name = "Fira Code";
+          package = config.font.package;
+          name = config.font.name;
         };
 
         iconTheme = {
-          package = pkgs.oranchelo-icon-theme;
-          name = "Oranchelo";
+          package = config.icon.package;
+          name = config.icon.name;
         };
       };
     };

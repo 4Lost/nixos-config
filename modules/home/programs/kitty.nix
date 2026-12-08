@@ -2,7 +2,7 @@
 
 {
   flake.modules.homeManager.kitty =
-    { pkgs, ... }:
+    { font, pkgs, ... }:
 
     {
       home.packages = with pkgs; [
@@ -16,9 +16,9 @@
       programs.kitty = {
         enable = true;
         font = {
-          size = 8;
-          name = "Fira Code";
-          package = pkgs.fira-code;
+          size = "${toString font.size}";
+          name = "${font.name}";
+          package = font.package;
         };
         settings = {
           clear_all_shortcuts = true;
