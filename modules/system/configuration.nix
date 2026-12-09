@@ -113,7 +113,7 @@
         (catppuccin-sddm.override {
           flavor = "mocha";
           accent = "pink";
-          font = "${config.font.name}";
+          font = config.font.name;
           fontSize = "${toString config.font.size}";
           background = "${inputs.images.lock}";
           loginBackground = true;

@@ -2,7 +2,7 @@
 
 {
   flake.modules.homeManager.catppuccin-hyprlock =
-    { ... }:
+    { font, ... }:
 
     let
       variables = {
@@ -14,7 +14,7 @@
         surface0 = "rgb(313244)";
         red = "rgb(f38ba8)";
         yellow = "rgb(f9e2af)";
-        font = "Fira Code";
+        font = font.name;
       };
     in
     {

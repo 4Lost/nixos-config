@@ -5,14 +5,14 @@
     { lib, pkgs, ... }:
 
     {
-      options.font.size = 20;
+      config.font.size = 10;
     };
 
   flake.modules.nixos.font-laptop =
     { lib, pkgs, ... }:
 
     {
-      options.font.size = 9;
+      config.font.size = 8;
     };
 
   flake.modules.nixos.font =

@@ -10,7 +10,11 @@
       ];
 
       home-manager = {
-        extraSpecialArgs.font = config.font;
+        extraSpecialArgs = {
+          font = config.font;
+          icon = config.icon;
+        };
+
         users.elias = {
           imports = [
             self.modules.homeManager.elias

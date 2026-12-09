@@ -16,9 +16,7 @@
       programs.kitty = {
         enable = true;
         font = {
-          size = "${toString font.size}";
-          name = "${font.name}";
-          package = font.package;
+          inherit (font) size name package;
         };
         settings = {
           clear_all_shortcuts = true;

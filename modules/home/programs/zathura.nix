@@ -2,7 +2,7 @@
 
 {
   flake.modules.homeManager.zathura =
-    { ... }:
+    { font, ... }:
 
     {
       programs.zathura = {
@@ -12,7 +12,7 @@
             nvim --headless -c "VimtexInverseSearch %l '%f'"
           ''; # include ${theme}
           synctex = true;
-          font = "Fire Code 16";
+          font = "${font.name} ${toString font.size}";
         };
       };
     };
