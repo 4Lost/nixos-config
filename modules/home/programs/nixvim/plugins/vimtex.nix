@@ -26,11 +26,6 @@
             };
           };
 
-          ltex-extra = {
-            enable = true;
-            lazyLoad.settings.filetype = [ "tex" ];
-          };
-
           texpresso = {
             enable = true;
             lazyLoad.settings.filetype = [ "tex" ];

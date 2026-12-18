@@ -50,7 +50,7 @@
         typst-vim
         undotree
         unified
-        # vimtex TODO enable once error is fixed
+        vimtex
         web-devicons
         which-key
         wilder

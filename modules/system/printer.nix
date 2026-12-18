@@ -8,34 +8,14 @@
       environment.systemPackages = with pkgs; [
         cups
         gutenprint
+        sane-backends
+        sane-airscan
+        simple-scan
       ];
 
       services.printing = {
         enable = true;
-        listenAddresses = [ "*:631" ];
-        allowFrom = [ "all" ];
-        browsing = true;
-        defaultShared = true;
-        openFirewall = true;
-        drivers = [ pkgs.epson-escpr ];
-      };
-
-      hardware.printers = {
-        ensurePrinters = [
-          {
-            name = "Epson-XP-520";
-            location = "Home";
-            deviceUri = "usb://EPSON/XP-520%20Series?serial=554656593133323698&interface=1";
-            model = "epson-inkjet-printer-escpr/Epson-XP-520_Series-epson-escpr-en.ppd";
-
-            ppdOptions = {
-              PageSize = "A4";
-              # Ink = "Color";
-            };
-          }
-        ];
-
-        ensureDefaultPrinter = "Epson-XP-520";
+        browsed.enable = true;
       };
 
       services.avahi = {
@@ -43,6 +23,15 @@
         nssmdns4 = true;
       };
 
-      services.udev.packages = [ pkgs.sane-airscan ];
+      hardware.sane = {
+        enable = true;
+        netConf = "192.168.0.242";
+        extraBackends = [ pkgs.sane-airscan ];
+      };
+
+      users.users.elias.extraGroups = [
+        "scanner"
+        "lp"
+      ];
     };
 }
